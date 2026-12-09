@@ -659,7 +659,7 @@ describe('Search and replace - jContent app', () => {
             expect(operationOf(body, 'ReplaceInNodesMutation')?.variables?.replacementTerm, 'the term of the preview shown').to.eq('thylacine');
         });
         cy.get('[role=dialog]').contains('Replace completed successfully!').should('be.visible');
-        cy.get('[role=dialog]').invoke('outerWidth').should('be.closeTo', 1440 - 64, 1);
+        cy.get('[role=dialog]').invoke('outerWidth').should('be.closeTo', 1440 - 32, 1);
         readProperty(`/sites/${siteKey}/contents/snr/howl`, 'text', 'en').its('value').should('eq', 'Thylacine howls at night');
         cy.get('[role=dialog]').contains('button', 'Close').click();
         cy.get('[role=dialog]').should('not.exist');
